@@ -1,0 +1,235 @@
+.footer {
+    border-top: 1px solid rgba(217, 164, 65, 0.4);
+    background-color: var(--carvao);
+    color: var(--branco-puro);
+    display: flex;
+    flex-direction: column;
+    padding: 3em 5em;
+    font-weight: 200;
+    color: #DEDAD3;
+}
+
+.footer h3 {
+    color: var(--ouro);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.icon {
+    width: 25px;
+    margin-right: 0.5em;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.footer-message {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.footer-logo {
+    width: 70px;
+    height: 75px;
+}
+
+.footer-message-title_container {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-main_title {
+    font-size: 1.6em;
+    margin: 0;
+    font-weight: 600;
+    font-family: var(--fonte-display);
+    color: var(--branco-puro);
+}
+
+.footer-sub_title {
+    font-style: italic;
+    font-size: 1em;
+    margin: 0;
+    font-family: var(--fonte-secundaria);
+}
+
+.footer-text {
+    display: flex;
+    flex-wrap: wrap;
+    font-style: italic;
+    font-weight: 200;
+    text-align: left;
+}
+
+.ul-social {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+}
+
+.footer-social_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--branco-puro);
+    font-weight: 600;
+}
+
+.footer-contacts {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-contacts ul {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.5em 0;
+}
+
+.footer-list_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    text-decoration: none;
+    color: var(--branco-puro);
+}
+
+.footer-activity {
+    text-align: center;
+}
+
+.footer-activity ul {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+
+.apointment-warn {
+    font-size: 13px;
+    font-style: italic;
+}
+
+.footer__copyright {
+    text-align: center;
+    font-weight: 100;
+    color: var(--branco-puro);
+}
+
+.footer__copyright-link {
+    font-style: italic;
+    text-align: center;
+    font-weight: 100;
+    color: var(--branco-puro);
+}
+
+.ul-copyright {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+}
+
+.ul-copyright a {
+    text-decoration: none;
+    font-weight: 100;
+    margin: 1em;
+    color: var(--branco-puro);
+}
+
+.footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+}
+
+.footer-legal-links a {
+    text-decoration: none;
+    font-weight: 400;
+    margin: 0;
+    color: var(--branco-puro);
+}
+
+
+.footer a:hover {
+    color: var(--ouro-claro);
+    transition: color 0.3s ease;
+}
+
+@media (max-width: 1100px) {
+    .footer {
+        padding: 2em;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .footer {
+        padding: 1.5em 1em;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-message {
+        align-items: flex-start;
+    }
+
+    .ul-social {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-contacts,
+    .footer-activity {
+        text-align: left;
+    }
+
+    .footer-contacts ul,
+    .footer-activity ul {
+        padding-left: 0;
+    }
+
+    .ul-copyright {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ul-copyright a {
+        margin: 0 1em 0 0;
+    }
+}
+
+/*
+footer
+icon
+    footer-container
+        footer-message
+            footer-logo
+            footer-message-title_container
+                footer-main_title
+                footer-sub_title
+                footer-text
+                footer-social_link
+        footer-contacts
+            footer-section-title
+            footer-list_item
+        footer-activity
+
+*/

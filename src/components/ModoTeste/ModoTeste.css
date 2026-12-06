@@ -1,0 +1,135 @@
+.modo-teste {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  font: 13px/1.45 Poppins, system-ui, sans-serif;
+  color: #f3ece4;
+}
+/* No celular, a área restrita tem a barra de abas embaixo */
+@media (max-width: 900px) {
+  .modo-teste--painel {
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+.modo-teste__chip {
+  border: 1px solid #e9c98a;
+  background: #1c1517;
+  color: #e9c98a;
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #0004;
+}
+.modo-teste__painel {
+  background: #1c1517;
+  border: 1px solid #e9c98a66;
+  border-radius: 14px;
+  padding: 12px 14px;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  box-shadow: 0 10px 30px #0006;
+}
+.modo-teste__painel p {
+  margin: 0 0 8px;
+}
+.modo-teste__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #e9c98a;
+}
+.modo-teste__topo button {
+  background: none;
+  border: 0;
+  color: #f3ece4;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  min-width: 32px;
+  min-height: 32px;
+}
+.modo-teste__rotulo {
+  color: #e9c98a;
+  font-weight: 600;
+  margin-top: 10px !important;
+}
+.modo-teste ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.modo-teste li {
+  display: grid;
+}
+.modo-teste li span {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.modo-teste code {
+  background: #ffffff14;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  user-select: all;
+}
+.modo-teste a {
+  color: #e9c98a;
+}
+.modo-teste__restaurar {
+  margin-top: 6px;
+  width: 100%;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid #e9c98a;
+  background: #e9c98a;
+  color: #2a0213;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Atalhos de preenchimento nas telas de entrada (só modo de teste) */
+.preencher-teste {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed #c57c1d;
+  border-radius: 12px;
+  background: #fbf0dc;
+  color: #5a3a0a;
+  font: 13px/1.4 Poppins, system-ui, sans-serif;
+  text-align: left;
+}
+.preencher-teste__titulo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.preencher-teste__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preencher-teste__opcao {
+  border: 1px solid #c57c1d;
+  background: #fff;
+  color: #530526;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.preencher-teste__opcao:hover,
+.preencher-teste__opcao:focus-visible {
+  background: #530526;
+  color: #fff;
+}

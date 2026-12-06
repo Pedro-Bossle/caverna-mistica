@@ -1,0 +1,174 @@
+/* Mensalidades — gaps (extras / scroll / incluir) */
+
+.dash-mens__forma {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ile-text-2);
+}
+
+.dash-mens__forma select {
+  min-height: 40px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--ile-border);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  color: var(--ile-text);
+}
+
+.dash-mens__extras {
+  position: relative;
+  align-self: flex-end;
+  z-index: 40;
+}
+
+.dash-mens__extras-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: auto;
+  z-index: 50;
+  min-width: 14rem;
+  max-width: min(18rem, calc(100% - 2rem));
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--ile-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(42, 33, 26, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-sizing: border-box;
+}
+
+.dash-mens__extras-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.35rem 0.45rem;
+  font-size: 0.9rem;
+  color: var(--ile-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dash-mens__extras-lote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dash-mens__extras-lote-action {
+  width: 100%;
+  justify-content: flex-start !important;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ile-text) !important;
+  background: #fff !important;
+  border: 1px solid var(--ile-border) !important;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.dash-mens__extras-lote-action:hover:not(:disabled) {
+  border-color: var(--bordo, var(--bordo)) !important;
+  color: var(--bordo, var(--bordo)) !important;
+  background: var(--ile-surface-2) !important;
+}
+
+.dash-mens__extras-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  accent-color: var(--bordo, var(--bordo));
+  cursor: pointer;
+}
+
+.dash-mens__scroll {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dash-mens__incluir-row td,
+.dash-mens__incluir-cell {
+  background: var(--ile-surface-2);
+  border-top: 1px dashed var(--ile-border);
+  padding: 0.55rem 0.75rem;
+  vertical-align: middle;
+}
+
+.dash-mens__table tfoot .dash-mens__incluir-cell {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  box-shadow: 0 -1px 0 var(--ile-border);
+}
+
+.dash-mens__incluir-link {
+  border: none;
+  background: transparent;
+  color: var(--bordo, var(--bordo));
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.35rem 0;
+  text-align: left;
+}
+
+.dash-mens__incluir-link:hover {
+  text-decoration: underline;
+}
+
+.dash-mens__incluir-foot {
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--ile-border);
+  border-radius: 10px;
+  background: var(--ile-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.dash-mens__incluir-foot .dash-mens__incluir,
+.dash-mens__incluir-cell .dash-mens__incluir {
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.dash-mens__cards .dash-mens__incluir-foot {
+  margin-top: 0.25rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.35rem 0.15rem 0.75rem;
+  position: static;
+  z-index: auto;
+}
+
+/* Popover em portal (body) — não herda absolute/transform do .dash-mens__pop */
+.dash-mens__pop--portal {
+  position: fixed !important;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  transform: none !important;
+  z-index: 10050;
+  min-width: 10.5rem;
+}

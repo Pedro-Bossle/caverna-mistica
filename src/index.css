@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Serif:ital,wght@0,300..900;1,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+:root {
+  /*Cores*/
+  --bordo-degrade: linear-gradient(90deg, #42031c 0%, #691831 50%, #42031c 100%);
+  --dourado-degrade: linear-gradient(90deg, #724407 0%, #946527 50%, #724407 100%);
+  --amarelo-bordo-degrade: linear-gradient(90deg, #89570D 0%, #603a17 50%, #2E140C 100%);
+  --bordo: #530526;
+  --amarelo-dourado: #c57c1d;
+  --bege: #ECCF79;
+  --branco-visivel: #EDE9E4;
+  --branco-puro: #ffffff;
+  --preto-puro: #000000;
+  --cinza: #919191;
+  --cinza-fonte: #7C736A;
+  --marrom: #5C4523;
+  --vinho-escuro: #2a0213;
+  --carvao: #150a0d;
+  --creme: #f6efe4;
+  --ouro: #d9a441;
+  --ouro-claro: #f0cf86;
+  /*Fontes*/
+  --fonte-principal: "Poppins";
+  --fonte-secundaria: "Ancizar Serif";
+  --fonte-terciaria: "Playfair Display";
+  --fonte-display: "Cormorant Garamond", "Ancizar Serif", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  /* clip evita barra horizontal sem criar scrollport como overflow:hidden;
+     caso contrario position:sticky no header deixa de funcionar. */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-principal);
+  color: var(--cinza-fonte);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--branco-visivel);
+
+}
+
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/*Teste*/
+/* Sem zoom por duplo toque (o maximum-scale=1 do viewport já evita o zoom ao focar campos no iPhone). */
+html {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

@@ -1,0 +1,44 @@
+.botao_wpp {
+  position: fixed;
+  right: 2.5rem;
+  z-index: 9999;
+  cursor: pointer;
+  transition: bottom 0.2s ease;
+}
+
+.botao_wpp--low {
+  bottom: 1.75rem;
+}
+
+.botao_wpp--with-scroll-top {
+  bottom: 6.99rem;
+}
+
+.botao_wpp_ico {
+  width: 70px;
+  height: 70px;
+}
+
+@media (max-width: 768px) {
+  .botao_wpp {
+    right: max(0.875rem, env(safe-area-inset-right, 0px));
+  }
+
+  .botao_wpp--low {
+    bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .botao_wpp--with-scroll-top {
+    bottom: 5.75rem;
+  }
+
+  .botao_wpp_ico {
+    width: 52px;
+    height: 52px;
+  }
+}
+.botao_wpp:focus-visible {
+  outline: 3px solid #e9c98a;
+  outline-offset: 3px;
+  border-radius: 50%;
+}

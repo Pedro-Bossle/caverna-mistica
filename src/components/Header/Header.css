@@ -1,0 +1,242 @@
+.header {
+    background-color: var(--carvao);
+    display: flex;
+    border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+    padding: 0.8em 2em;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.header-hamburger {
+    display: none;
+}
+
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    min-width: 0;
+}
+
+.header-logo {
+    width: 48px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.header-title-container {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.header-title {
+    font-size: 1.35em;
+    margin: 0;
+    font-weight: 600;
+    font-family: var(--fonte-display);
+    color: var(--branco-puro);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+}
+
+.header-sub-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ouro-claro);
+    opacity: 0.85;
+    margin: 0.2em 0 0;
+}
+
+.header-nav {
+    display: flex;
+    gap: 1.6em;
+    align-items: center;
+}
+
+.header-nav.open {
+    display: flex;
+}
+
+.header-menu {
+    position: relative;
+    text-decoration: none;
+    color: #efe3d8;
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    padding: 6px 0;
+}
+
+.header-menu::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--ouro);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.header-menu:hover,
+.header-menu.active {
+    color: var(--ouro-claro);
+}
+
+.header-menu:hover::after,
+.header-menu.active::after {
+    transform: scaleX(1);
+}
+
+.header-menu:focus-visible,
+.header-hamburger:focus-visible {
+    outline: 2px solid var(--ouro);
+    outline-offset: 3px;
+}
+
+.login-button {
+    border: 1px solid rgba(240, 207, 134, 0.55);
+    background: transparent;
+    color: var(--ouro-claro);
+    padding: 7px 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-weight: 500;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.login-button::after {
+    display: none;
+}
+
+.login-button:hover {
+    background: var(--ouro-claro);
+    color: var(--carvao);
+}
+
+/* O ícone original é escuro; no fundo escuro ele precisa ser invertido */
+.button_icon {
+    width: 18px;
+    filter: invert(1) sepia(1) saturate(2) hue-rotate(-10deg) brightness(1.1);
+}
+
+.login-button:hover .button_icon {
+    filter: none;
+}
+
+@media (max-width: 1000px) {
+    .header {
+        padding: 0.7em 1em;
+    }
+
+    .header-hamburger {
+        margin-left: auto;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(240, 207, 134, 0.45);
+        border-radius: 8px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        flex: none;
+    }
+
+    .header-hamburger span {
+        width: 20px;
+        height: 2px;
+        background: var(--ouro-claro);
+    }
+
+    .header-nav {
+        position: absolute;
+        top: calc(100% + 4px);
+        right: 1rem;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8em;
+        padding: 1rem;
+        min-width: 230px;
+        border: 1px solid rgba(217, 164, 65, 0.4);
+        border-radius: 10px;
+        background: var(--carvao);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        z-index: 20;
+    }
+
+    .header-nav.open {
+        display: flex;
+    }
+}
+
+@media (max-width: 700px) {
+    .header-title {
+        font-size: 1.1em;
+    }
+
+    .header-sub-title {
+        display: none;
+    }
+
+    .header-logo {
+        width: 40px;
+    }
+
+    .header-nav {
+        right: 0.6rem;
+        left: 0.6rem;
+        min-width: unset;
+    }
+}
+
+/* Nome oficial (mais longo): no celular quebra em duas linhas sem encostar no menu */
+@media (max-width: 700px) {
+    .header-title {
+        font-size: 1.02em;
+        line-height: 1.12;
+        text-wrap: balance;
+        white-space: normal;
+    }
+
+    .header-logo-container {
+        flex: 1 1 auto;
+        padding-right: 0.75rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-title {
+        font-size: 0.95em;
+    }
+}
+
+/* Itens do menu nunca quebram em duas linhas; em telas médias o espaço entre eles diminui */
+.header-menu {
+    white-space: nowrap;
+}
+
+@media (min-width: 1001px) and (max-width: 1240px) {
+    .header-nav {
+        gap: 1.05em;
+    }
+
+    .header-menu {
+        font-size: 0.82rem;
+    }
+
+    .login-button {
+        padding: 7px 12px;
+    }
+}
