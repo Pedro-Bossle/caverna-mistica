@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Precisa ser igual ao nome do Worker no painel da Cloudflare.
+  "name": "caverna-mistica",
+  "compatibility_date": "2026-11-01",
+  // Site estático (CRA): serve a pasta gerada pelo `npm run build`.
+  "assets": {
+    "directory": "./build",
+    // O esboço usa HashRouter; o fallback de SPA fica só por garantia.
+    // (fallback de SPA).
+    "not_found_handling": "single-page-application"
+  }
+}

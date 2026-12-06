@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+# Área restrita, telas de senha, área da associação e links com código não devem aparecer no Google.
+Disallow: /dashboard
+Disallow: /associacao
+Disallow: /login
+Disallow: /redefinir-senha
+Disallow: /trocar-senha
+Disallow: /cadastro/
+Disallow: /portal/
+Disallow: /agendar/
+Disallow: /*/pagar
+Disallow: /*/cadastro

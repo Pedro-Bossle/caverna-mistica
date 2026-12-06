@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "./static/css/main.da6254c9.css",
+    "main.js": "./static/js/main.08dbc7c6.js",
+    "static/media/DMSans-400-700-latin.woff2": "./static/media/DMSans-400-700-latin.27a936abccc075fdbddf.woff2",
+    "static/media/DMSans-400-700-latin-ext.woff2": "./static/media/DMSans-400-700-latin-ext.ccd066675f56137dd0e1.woff2",
+    "static/media/SpaceMono-700-latin.woff2": "./static/media/SpaceMono-700-latin.e3ffa3c0f42fbe8914df.woff2",
+    "static/media/SpaceMono-400-latin.woff2": "./static/media/SpaceMono-400-latin.9f0479b996ad804e7f46.woff2",
+    "static/media/SpaceMono-400-latin-ext.woff2": "./static/media/SpaceMono-400-latin-ext.b443a026278d222559a4.woff2",
+    "static/media/SpaceMono-700-latin-ext.woff2": "./static/media/SpaceMono-700-latin-ext.db1d9c64e5ba15176a5e.woff2",
+    "index.html": "./index.html",
+    "main.da6254c9.css.map": "./static/css/main.da6254c9.css.map",
+    "main.08dbc7c6.js.map": "./static/js/main.08dbc7c6.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.da6254c9.css",
+    "static/js/main.08dbc7c6.js"
+  ]
+}

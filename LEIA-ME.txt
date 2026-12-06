@@ -1,0 +1,7 @@
+Caverna Mística · esboço
+
+site/index.html  abre o site direto no navegador (funciona sem internet; links externos precisam de internet).
+                 Painel: site/index.html#/admin · loja@teste.com · senha teste123
+codigo/          código-fonte (npm install && npm run build)
+
+Esboço por Dev Bossle · devbossle.com.br
