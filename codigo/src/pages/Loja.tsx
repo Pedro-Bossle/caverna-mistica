@@ -1,10 +1,26 @@
 import { Link } from 'react-router-dom';
 import { Icone } from '../components/Icones';
-import { EMBLEMA, LOGO, Rodape, Topo, WhatsFlutuante, useIrPara } from '../components/Layout';
+import { Borda, EMBLEMA, LOGO, Rodape, Topo, WhatsFlutuante, useIrPara } from '../components/Layout';
 import { A_CONFIRMAR, LOJA, VITRINE, linkWhatsLoja } from '../lib/loja';
 import { duracaoTexto, servicos } from '../lib/dados';
 
 const Ph = ({ children = A_CONFIRMAR }: { children?: string }) => <span className="ph">{children}</span>;
+
+/** Leque de cartas (só desenho): o verso das cartas de tarô. */
+function Leque() {
+  return (
+    <div className="leque" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <div key={i} className={`carta carta--${i}`}>
+          <div className="carta__moldura">
+            <Icone nome={i === 1 ? 'lua' : 'estrela'} className="carta__sim" />
+            <span className="carta__pontos" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Loja() {
   const ir = useIrPara();
@@ -12,220 +28,173 @@ export default function Loja() {
 
   return (
     <>
-      <Topo />
-      <main>
-        {/* ── Topo ── */}
-        <section className="hero">
-          <div className="wrap hero__in">
-            <div className="hero__txt">
-              <p className="kicker">Loja mística e esotérica · Caxias do Sul</p>
-              <h1>
-                Cristais, rituais e <em>aromaterapia</em>.
-              </h1>
-              <p className="hero__lead">
-                Produtos para equilíbrio e proteção energética no São Pelegrino, com envio para todo o Brasil. E Leitura
-                de Cartas com hora marcada.
+      <Topo escuro />
+      <main className="cm">
+        {/* ── Entrada da caverna ── */}
+        <section className="entrada">
+          <div className="entrada__brilho" aria-hidden="true" />
+          <div className="wrap entrada__in">
+            <div className="entrada__txt">
+              <p className="entrada__onde">
+                <Icone nome="pin" /> Loja mística e esotérica no São Pelegrino, Caxias do Sul
               </p>
-              <div className="hero__acoes">
-                <Link to="/agendar" className="btn btn--pri">
-                  <Icone nome="calendario" /> Agendar um horário
+              <h1>Cristais, rituais e aromaterapia</h1>
+              <p className="entrada__lead">
+                Produtos para equilíbrio e proteção energética, para levar da loja ou receber em casa: enviamos para todo o
+                Brasil. E Leitura de Cartas com hora marcada.
+              </p>
+              <div className="entrada__acoes">
+                <Link to="/agendar" className="cm-btn cm-btn--chama">
+                  <Icone nome="cartas" /> Agendar uma leitura
                 </Link>
-                <button type="button" className="btn btn--sec" onClick={() => ir('vitrine')}>
-                  Ver a loja
+                <button type="button" className="cm-btn cm-btn--vidro" onClick={() => ir('vitrine')}>
+                  Ver o que tem na loja
                 </button>
               </div>
-              <ul className="hero__fatos">
-                <li>
-                  <Icone nome="pin" /> {LOJA.bairro}, {LOJA.cidade}
-                </li>
-                <li>
-                  <Icone nome="envio" /> Envio para todo o Brasil
-                </li>
-              </ul>
             </div>
-            <div className="hero__arte" aria-hidden="true">
-              <div className="hero__aura" />
-              <img src={EMBLEMA} alt="" width="640" height="640" fetchPriority="high" />
+
+            <div className="arco" aria-hidden="true">
+              <svg className="arco__aneis" viewBox="0 0 400 520" fill="none">
+                <path className="arco__anel arco__anel--1" d="M24 520V200a176 176 0 0 1 352 0v320" />
+                <path className="arco__anel arco__anel--2" d="M6 520V194a194 194 0 0 1 388 0v326" />
+                <path className="arco__chama" d="M-6 470C-34 330-14 150 118 52" />
+              </svg>
+              <div className="arco__janela">
+                <img src={EMBLEMA} alt="" width="640" height="640" fetchPriority="high" />
+              </div>
             </div>
           </div>
+          <Borda />
         </section>
 
         {/* ── Vitrine ── */}
-        <section className="sec" id="vitrine">
+        <section className="cm-sec cm-sec--claro" id="vitrine">
           <div className="wrap">
-            <p className="kicker">A loja</p>
-            <h2>O que você encontra na Caverna</h2>
-            <p className="sec__lead">
-              Peças para levar para casa ou receber pelo correio. Disponibilidade, modelos e valores pelo WhatsApp.
-            </p>
-            <ul className="vitrine">
-              {VITRINE.map((v) => (
-                <li key={v.id} className="item">
-                  <span className={`item__ic item__ic--${v.id}`}>
+            <div className="cm-cab">
+              <h2>O que você encontra na Caverna</h2>
+              <p>
+                Peças para levar para casa ou receber pelo correio. Pergunte pelo WhatsApp quais modelos estão disponíveis e
+                os valores.
+              </p>
+            </div>
+            <ul className="nichos">
+              {VITRINE.map((v, i) => (
+                <li key={v.id} className={`nicho nicho--${['ametista', 'agua', 'chama'][i % 3]}`}>
+                  <div className="nicho__arco">
                     <Icone nome={v.icone} />
-                  </span>
+                  </div>
                   <h3>{v.nome}</h3>
-                  <p className="item__preco">
-                    Valores <Ph />
-                  </p>
                   <a
-                    className="item__wa"
+                    className="nicho__wa"
                     href={linkWhatsLoja(`Olá, ${LOJA.nome}! Vi no site e queria saber dos ${v.nome.toLowerCase()} disponíveis.`)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Perguntar sobre ${v.nome.toLowerCase()} no WhatsApp`}
                   >
-                    Perguntar <Icone nome="seta" />
+                    <Icone nome="whatsapp" /> Perguntar
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="nota">
-              <Icone nome="envio" /> Envio para todo o Brasil. Prazos e frete <Ph />.
+            <p className="cm-nota">
+              <Icone nome="envio" /> Envio para todo o Brasil · valores, prazos e frete <Ph />
             </p>
           </div>
         </section>
 
         {/* ── Atendimentos ── */}
-        <section className="sec sec--fundo" id="atendimentos">
-          <div className="wrap">
-            <p className="kicker">Atendimentos</p>
-            <h2>Leitura de Cartas e consultas com hora marcada</h2>
-            <p className="sec__lead">
-              Hoje os horários são combinados pelo WhatsApp ou pela DM. Aqui você escolhe o serviço, o dia e o horário e
-              confirma direto no WhatsApp da loja.
-            </p>
-            <div className="servicos">
-              {lista.map((s, i) => (
-                <article key={s.id} className="servico">
-                  <span className="servico__ic">
-                    <Icone nome={i === 0 ? 'cartas' : 'consulta'} />
-                  </span>
-                  <h3>{s.nome}</h3>
-                  {s.descricao ? <p>{s.descricao}</p> : null}
-                  <dl>
-                    <div>
-                      <dt>Duração</dt>
-                      <dd>{s.duracao_min ? duracaoTexto(s) : <Ph />}</dd>
+        <section className="cm-sec cm-sec--gruta" id="atendimentos">
+          <Borda topo />
+          <div className="wrap atend">
+            <div className="atend__txt">
+              <h2>Leitura de Cartas e consultas, com hora marcada</h2>
+              <p className="atend__lead">
+                Escolha o atendimento, o dia e o horário aqui no site. O pedido chega pronto no WhatsApp da loja, e é por lá
+                que a gente confirma.
+              </p>
+              <ul className="servs-lista">
+                {lista.map((s, i) => (
+                  <li key={s.id} className="serv-l">
+                    <span className="serv-l__ic">
+                      <Icone nome={i === 0 ? 'cartas' : 'consulta'} />
+                    </span>
+                    <div className="serv-l__txt">
+                      <h3>{s.nome}</h3>
+                      {s.descricao ? <p>{s.descricao}</p> : null}
+                      <dl>
+                        <div>
+                          <dt>Duração</dt>
+                          <dd>{s.duracao_min ? duracaoTexto(s) : <Ph />}</dd>
+                        </div>
+                        <div>
+                          <dt>Valor</dt>
+                          <dd>
+                            <Ph />
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Quem atende</dt>
+                          <dd>
+                            <Ph />
+                          </dd>
+                        </div>
+                      </dl>
                     </div>
-                    <div>
-                      <dt>Valor</dt>
-                      <dd>
-                        <Ph />
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Quem atende</dt>
-                      <dd>
-                        <Ph />
-                      </dd>
-                    </div>
-                  </dl>
-                  <Link to={`/agendar?servico=${s.id}`} className="btn btn--pri btn--bloco">
-                    Agendar {s.nome}
-                  </Link>
-                </article>
-              ))}
-              <article className="servico servico--vazio">
-                <span className="servico__ic">
-                  <Icone nome="mais" />
-                </span>
-                <h3>Outros atendimentos</h3>
-                <p>
-                  Tipos de consulta, duração e valores <Ph />.
-                </p>
-              </article>
+                    <Link to={`/agendar?servico=${s.id}`} className="cm-btn cm-btn--claro cm-btn--sm">
+                      Agendar
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="atend__outros">
+                Outros tipos de consulta, duração e valores <Ph />
+              </p>
             </div>
+            <Leque />
           </div>
+          <Borda />
         </section>
 
         {/* ── Sobre ── */}
-        <section className="sec" id="sobre">
-          <div className="wrap sobre">
-            <div className="sobre__logo">
+        <section className="cm-sec cm-sec--claro" id="sobre">
+          <div className="wrap sobre2">
+            <div className="sobre2__selo">
               <img src={LOGO} alt={`Logo da ${LOJA.nome}`} width="253" height="253" loading="lazy" decoding="async" />
             </div>
-            <div>
-              <p className="kicker">Sobre</p>
+            <div className="sobre2__txt">
               <h2>A {LOJA.nome}</h2>
-              <p>
-                Loja de artigos místicos e esotéricos na Av. Júlio de Castilhos, no São Pelegrino, em Caxias do Sul. Cristais,
-                rituais e aromaterapia, com produtos para equilíbrio e proteção energética, e envio para todo o Brasil.
+              <p className="sobre2__grande">
+                Uma loja de artigos místicos e esotéricos na Av. Júlio de Castilhos, no São Pelegrino.
               </p>
               <p>
-                Também atendemos com Leitura de Cartas e consultas, com hora marcada.
+                Cristais, rituais e aromaterapia, com produtos para equilíbrio e proteção energética e envio para todo o
+                Brasil. Na loja também tem Leitura de Cartas e consultas, com hora marcada.
               </p>
-              <p className="sobre__ph">
+              <p className="sobre2__ph">
                 História da loja e quem atende: <Ph />
               </p>
             </div>
           </div>
         </section>
 
-        {/* ── Visite / contato ── */}
-        <section className="sec sec--fundo" id="visite">
-          <div className="wrap">
-            <p className="kicker">Visite</p>
-            <h2>São Pelegrino, Caxias do Sul</h2>
-            <div className="visite">
-              <div className="cartao">
-                <h3>
-                  <Icone nome="pin" /> Endereço
-                </h3>
-                <p>
-                  {LOJA.endereco}
-                  <br />
-                  {LOJA.bairro} · {LOJA.cidade}
-                  <br />
-                  CEP {LOJA.cep}
-                </p>
-                <a className="btn btn--sec btn--sm" href={LOJA.mapaUrl} target="_blank" rel="noopener noreferrer">
-                  Como chegar
+        {/* ── Visite ── */}
+        <section className="cm-sec cm-sec--pedra" id="visite">
+          <div className="wrap visita">
+            <div className="visita__end">
+              <h2>Venha conhecer a loja</h2>
+              <address>
+                {LOJA.endereco}
+                <br />
+                {LOJA.bairro}, {LOJA.cidade}
+                <br />
+                <span>CEP {LOJA.cep}</span>
+              </address>
+              <div className="visita__acoes">
+                <a className="cm-btn cm-btn--ametista" href={LOJA.mapaUrl} target="_blank" rel="noopener noreferrer">
+                  <Icone nome="pin" /> Como chegar
                 </a>
-                <h3>
-                  <Icone nome="relogio" /> Horários
-                </h3>
-                <p>
-                  <Ph />
-                </p>
-              </div>
-              <div className="cartao">
-                <h3>
-                  <Icone nome="whatsapp" /> Fale com a loja
-                </h3>
-                <dl className="contatos">
-                  <div>
-                    <dt>WhatsApp e telefone</dt>
-                    <dd>
-                      <a href={linkWhatsLoja(`Olá, ${LOJA.nome}!`)} target="_blank" rel="noopener noreferrer">
-                        {LOJA.telefone}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Instagram</dt>
-                    <dd>
-                      <a href={LOJA.instagramUrl} target="_blank" rel="noopener noreferrer">
-                        {LOJA.instagram}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Linktree</dt>
-                    <dd>
-                      <a href={LOJA.linktreeUrl} target="_blank" rel="noopener noreferrer">
-                        {LOJA.linktree}
-                      </a>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>E-mail</dt>
-                    <dd>
-                      <Ph />
-                    </dd>
-                  </div>
-                </dl>
                 <a
-                  className="btn btn--pri btn--sm"
+                  className="cm-btn cm-btn--linha"
                   href={linkWhatsLoja(`Olá, ${LOJA.nome}! Vim pelo site.`)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -234,17 +203,68 @@ export default function Loja() {
                 </a>
               </div>
             </div>
+            <dl className="visita__info">
+              <div>
+                <dt>
+                  <Icone nome="relogio" /> Horários
+                </dt>
+                <dd>
+                  <Ph />
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icone nome="whatsapp" /> WhatsApp e telefone
+                </dt>
+                <dd>
+                  <a href={linkWhatsLoja(`Olá, ${LOJA.nome}!`)} target="_blank" rel="noopener noreferrer">
+                    {LOJA.telefone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icone nome="instagram" /> Instagram
+                </dt>
+                <dd>
+                  <a href={LOJA.instagramUrl} target="_blank" rel="noopener noreferrer">
+                    {LOJA.instagram}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icone nome="link" /> Linktree
+                </dt>
+                <dd>
+                  <a href={LOJA.linktreeUrl} target="_blank" rel="noopener noreferrer">
+                    {LOJA.linktree}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icone nome="email" /> E-mail
+                </dt>
+                <dd>
+                  <Ph />
+                </dd>
+              </div>
+            </dl>
           </div>
         </section>
 
         {/* ── Chamada final ── */}
-        <section className="chamada">
-          <div className="wrap chamada__in">
-            <Icone nome="lua" className="chamada__lua" />
+        <section className="fim">
+          <Borda topo />
+          <div className="wrap fim__in">
+            <div className="fim__arco" aria-hidden="true">
+              <Icone nome="lua" />
+            </div>
             <h2>Quer marcar a sua Leitura de Cartas?</h2>
             <p>Escolha o dia e o horário e confirme pelo WhatsApp.</p>
-            <Link to="/agendar" className="btn btn--claro">
-              Agendar agora
+            <Link to="/agendar" className="cm-btn cm-btn--chama">
+              <Icone nome="calendario" /> Escolher um horário
             </Link>
           </div>
         </section>
