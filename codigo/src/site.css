@@ -1,0 +1,868 @@
+/*
+ * Caverna Mística · site público.
+ * Ideia: entrar numa gruta. Partes escuras (a caverna, roxo profundo) e partes claras (a loja, lavanda),
+ * separadas por uma borda de pedra. O arco da entrada e os nichos da vitrine repetem a forma da boca da caverna.
+ * Cores da logo: ametista → água, com a chama laranja do traço em volta do Buda.
+ */
+:root {
+  --gruta: #1c0f30;
+  --gruta-2: #2a1644;
+  --gruta-3: #3a2159;
+  --ametista: #7a2c9f;
+  --ametista-h: #64217f;
+  --agua: #22b2bd;
+  --agua-clara: #7fdde3;
+  --chama: #f26a21;
+  --chama-h: #d9561a;
+  --lavanda: #f4eff8;
+  --lavanda-2: #e9e0f1;
+  --tinta-cm: #261839;
+  --tinta-cm-2: #5a4b6c;
+  --nevoa: #cfc3df;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --arco: 50% 50% 14px 14px / 40% 40% 14px 14px;
+}
+
+/* ── Tipografia do site ── */
+.cm h1,
+.cm h2,
+.cm h3,
+.ag h1 {
+  font-family: var(--serif);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  letter-spacing: -0.015em;
+  font-weight: 560;
+}
+.cm h2 {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.cm h3 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.cm .ph,
+.rodape .ph {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.82em;
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+/* ── Botões do site ── */
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: 700 1rem/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.cm-btn:active {
+  transform: translateY(1px);
+}
+.cm-btn--sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.95rem;
+}
+.cm-btn--chama {
+  background: var(--chama);
+  color: #fff;
+}
+.cm-btn--chama:hover {
+  background: var(--chama-h);
+}
+.cm-btn--vidro {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.cm-btn--vidro:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.cm-btn--claro {
+  background: #fff;
+  color: var(--gruta);
+}
+.cm-btn--claro:hover {
+  background: var(--agua-clara);
+}
+.cm-btn--ametista {
+  background: var(--ametista);
+  color: #fff;
+}
+.cm-btn--ametista:hover {
+  background: var(--ametista-h);
+}
+.cm-btn--linha {
+  background: transparent;
+  color: var(--tinta-cm);
+  border-color: rgba(38, 24, 57, 0.25);
+}
+.cm-btn--linha:hover {
+  border-color: var(--ametista);
+  color: var(--ametista);
+}
+
+/* ── Topo ── */
+.topo {
+  background: rgba(244, 239, 248, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.topo__marca {
+  font: 600 1.15rem/1 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.01em;
+}
+.topo__cta {
+  background: var(--chama);
+}
+.topo__cta:hover {
+  background: var(--chama-h);
+}
+.topo--escuro {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.topo--escuro .topo__marca,
+.topo--escuro .topo__nav button {
+  color: #fff;
+}
+.topo--escuro .topo__nav button:hover {
+  color: var(--agua-clara);
+  background: rgba(255, 255, 255, 0.08);
+}
+.topo--escuro .topo__menu {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.topo--escuro .topo__menu span {
+  background: #fff;
+}
+.topo--escuro.topo--rolou {
+  background: rgba(28, 15, 48, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@media (max-width: 959px) {
+  .topo--escuro .topo__nav.aberto {
+    background: var(--gruta-2);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ── Borda de pedra ── */
+.borda {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(28px, 5vw, 64px);
+  transform: translateY(calc(100% - 1px));
+  fill: var(--gruta);
+  z-index: 2;
+  pointer-events: none;
+}
+.borda--topo {
+  top: 0;
+  bottom: auto;
+  transform: translateY(calc(-100% + 1px)) scaleY(-1);
+}
+.cm-sec--gruta .borda,
+.fim .borda {
+  fill: var(--gruta);
+}
+
+/* ── Entrada (topo da página) ── */
+.entrada {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 78% 30%, rgba(34, 178, 189, 0.22), transparent 60%),
+    radial-gradient(90% 70% at 10% 90%, rgba(122, 44, 159, 0.45), transparent 60%),
+    var(--gruta);
+  color: #fff;
+  padding: 112px 0 72px;
+  overflow: visible;
+  z-index: 1;
+}
+.entrada__brilho {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  /* poeira de cristal: pontos fixos, sem animação */
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 68%, rgba(127, 221, 227, 0.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 46% 14%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 58% 82%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.3px 1.3px at 71% 9%, rgba(255, 200, 160, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.2px 1.2px at 94% 18%, rgba(127, 221, 227, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 6% 52%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 36% 40%, rgba(255, 255, 255, 0.35), transparent 60%);
+}
+.entrada__in {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+.entrada__onde {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--nevoa);
+  margin-bottom: 22px;
+}
+.entrada__onde .icone {
+  color: var(--chama);
+}
+.entrada h1 {
+  font-size: clamp(3rem, 1.6rem + 6.4vw, 6.4rem);
+  line-height: 0.95;
+  font-weight: 480;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  max-width: 11ch;
+  text-wrap: balance;
+}
+.entrada__lead {
+  margin-top: 26px;
+  max-width: 46ch;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #e3daee;
+}
+.entrada__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+/* O arco: a boca da caverna, com o emblema dentro */
+.arco {
+  position: relative;
+  width: min(78%, 400px);
+  aspect-ratio: 400 / 520;
+  margin: 0 auto;
+}
+.arco__aneis {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 18px);
+  overflow: visible;
+}
+.arco__anel {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+}
+.arco__anel--2 {
+  stroke: rgba(127, 221, 227, 0.22);
+  stroke-dasharray: 2 7;
+}
+.arco__chama {
+  stroke: var(--chama);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+}
+.arco__janela {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 14px 14px / 38% 38% 14px 14px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #7fd3e8, #1fb3bc);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 30px 80px -20px rgba(34, 178, 189, 0.55),
+    0 0 120px -10px rgba(122, 44, 159, 0.6);
+}
+.arco__janela img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.42);
+}
+
+/* Único momento animado: a caverna se abre ao carregar */
+@media (prefers-reduced-motion: no-preference) {
+  .arco__janela {
+    animation: abrir 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .arco__janela img {
+    animation: aproximar 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .arco__chama {
+    animation: riscar 1.4s 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .arco__anel {
+    animation: surgir 1s 0.7s ease both;
+  }
+}
+@keyframes abrir {
+  from {
+    clip-path: inset(100% 0 0 0 round 50% 50% 14px 14px / 38% 38% 14px 14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 50% 50% 14px 14px / 38% 38% 14px 14px);
+  }
+}
+@keyframes aproximar {
+  from {
+    transform: scale(1.6);
+    filter: brightness(0.6);
+  }
+  to {
+    transform: scale(1.42);
+    filter: none;
+  }
+}
+@keyframes riscar {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Seções ── */
+.cm-sec {
+  position: relative;
+  padding: 96px 0;
+}
+.cm-sec--claro {
+  background: var(--lavanda);
+  color: var(--tinta-cm);
+}
+.cm-sec--pedra {
+  background: var(--lavanda-2);
+  color: var(--tinta-cm);
+}
+.cm-sec--gruta {
+  background:
+    radial-gradient(80% 60% at 85% 40%, rgba(122, 44, 159, 0.4), transparent 65%),
+    var(--gruta);
+  color: #fff;
+  padding: 120px 0 104px;
+}
+.cm-cab {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.cm-cab p {
+  max-width: 52ch;
+  color: var(--tinta-cm-2);
+  font-size: 1.06rem;
+}
+.cm-nota {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+  color: var(--tinta-cm-2);
+  font-size: 0.95rem;
+}
+.cm-nota .icone {
+  color: var(--ametista);
+}
+
+/* ── Vitrine: nichos na parede da caverna ── */
+.nichos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
+}
+.nicho {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.nicho__arco {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 190px;
+  aspect-ratio: 5 / 6;
+  border-radius: var(--arco);
+  background: var(--tom-fundo);
+  color: var(--tom);
+  box-shadow: inset 0 -30px 40px -30px var(--tom-sombra), inset 0 0 0 1px var(--tom-borda);
+  transition: transform 0.25s ease;
+}
+.nicho__arco .icone {
+  width: 42%;
+  height: auto;
+  stroke-width: 1.1;
+}
+.nicho--ametista {
+  --tom: var(--ametista);
+  --tom-fundo: linear-gradient(180deg, #fff 0%, #eadcf3 100%);
+  --tom-sombra: rgba(122, 44, 159, 0.28);
+  --tom-borda: rgba(122, 44, 159, 0.14);
+}
+.nicho--agua {
+  --tom: #0d7c85;
+  --tom-fundo: linear-gradient(180deg, #fff 0%, #d5f1f3 100%);
+  --tom-sombra: rgba(34, 178, 189, 0.32);
+  --tom-borda: rgba(13, 124, 133, 0.14);
+}
+.nicho--chama {
+  --tom: #c4500f;
+  --tom-fundo: linear-gradient(180deg, #fff 0%, #fde1cf 100%);
+  --tom-sombra: rgba(242, 106, 33, 0.3);
+  --tom-borda: rgba(196, 80, 15, 0.14);
+}
+.nicho h3 {
+  margin-top: 6px;
+}
+.nicho__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--tinta-cm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border: 1px solid rgba(38, 24, 57, 0.16);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+.nicho__wa:hover {
+  color: #fff;
+  background: var(--tom);
+  border-color: var(--tom);
+}
+.nicho:hover .nicho__arco {
+  transform: translateY(-4px);
+}
+
+/* ── Atendimentos ── */
+.atend {
+  display: grid;
+  gap: 56px;
+  align-items: center;
+}
+.atend__lead {
+  margin-top: 18px;
+  max-width: 50ch;
+  color: #d9cfe6;
+  font-size: 1.06rem;
+}
+.servs-lista {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.serv-l {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.serv-l__ic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 64px;
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(160deg, var(--ametista), var(--agua));
+  color: #fff;
+}
+.serv-l__ic .icone {
+  width: 24px;
+  height: 24px;
+}
+.serv-l__txt p {
+  color: #d9cfe6;
+  margin-top: 6px;
+}
+.serv-l dl {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 0.92rem;
+}
+.serv-l dl div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.serv-l dt {
+  color: var(--nevoa);
+}
+.serv-l dd {
+  margin: 0;
+}
+.cm-sec--gruta .ph {
+  background: rgba(242, 106, 33, 0.16);
+  color: #ffb98f;
+}
+.serv-l > .cm-btn {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 12px;
+}
+.atend__outros {
+  margin-top: 22px;
+  color: var(--nevoa);
+  font-size: 0.95rem;
+}
+
+/* Leque de cartas */
+.leque {
+  position: relative;
+  height: 340px;
+  width: min(100%, 380px);
+  margin: 0 auto;
+}
+.carta {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 168px;
+  height: 270px;
+  margin-left: -84px;
+  border-radius: 14px;
+  padding: 10px;
+  background: linear-gradient(165deg, #3b1f5e, #1d4f69);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform-origin: 50% 110%;
+}
+.carta--0 {
+  transform: rotate(-16deg) translateX(-34px);
+}
+.carta--1 {
+  transform: translateY(-14px);
+  z-index: 1;
+  background: linear-gradient(165deg, #6b2a93, #1fa7b3);
+}
+.carta--2 {
+  transform: rotate(16deg) translateX(34px);
+}
+.carta__moldura {
+  position: relative;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 220, 190, 0.55);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.carta__moldura::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px 999px 4px 4px;
+  border: 1px solid rgba(255, 220, 190, 0.35);
+}
+.carta__sim {
+  width: 46px;
+  height: 46px;
+  color: #ffd3b2;
+  stroke-width: 1.2;
+}
+.carta__pontos {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.8px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.4;
+}
+
+/* ── Sobre ── */
+.sobre2 {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.sobre2__selo {
+  justify-self: start;
+  padding: 14px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--chama), var(--ametista), var(--agua), var(--chama));
+}
+.sobre2__selo img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 6px solid var(--lavanda);
+}
+.sobre2__txt {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+}
+.sobre2__grande {
+  font-family: var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--tinta-cm);
+}
+.sobre2__txt > p:not(.sobre2__grande) {
+  color: var(--tinta-cm-2);
+}
+
+/* ── Visite ── */
+.visita {
+  display: grid;
+  gap: 48px;
+}
+.visita address {
+  font-style: normal;
+  font-family: var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem);
+  line-height: 1.25;
+  margin-top: 22px;
+}
+.visita address span {
+  display: inline-block;
+  margin-top: 6px;
+  font: 500 1rem/1.4 var(--sans);
+  color: var(--tinta-cm-2);
+}
+.visita__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.visita__info {
+  margin: 0;
+  display: grid;
+  align-content: start;
+  border-top: 1px solid rgba(38, 24, 57, 0.14);
+}
+.visita__info div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(38, 24, 57, 0.14);
+}
+.visita__info dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--tinta-cm-2);
+}
+.visita__info dt .icone {
+  color: var(--ametista);
+}
+.visita__info dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.visita__info a {
+  color: var(--tinta-cm);
+  text-decoration-color: rgba(122, 44, 159, 0.4);
+  text-underline-offset: 3px;
+}
+.visita__info a:hover {
+  color: var(--ametista);
+}
+
+/* ── Chamada final ── */
+.fim {
+  position: relative;
+  background:
+    radial-gradient(60% 80% at 50% 100%, rgba(34, 178, 189, 0.28), transparent 70%),
+    var(--gruta);
+  color: #fff;
+  padding: 120px 0 104px;
+  text-align: center;
+}
+.fim__in {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.fim__arco {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 108px;
+  border-radius: var(--arco);
+  border: 1.5px solid rgba(255, 211, 178, 0.6);
+  color: #ffd3b2;
+  margin-bottom: 8px;
+}
+.fim__arco .icone {
+  width: 34px;
+  height: 34px;
+}
+.fim p {
+  color: #d9cfe6;
+  margin-bottom: 10px;
+}
+
+/* ── Rodapé ── */
+.rodape {
+  background: #140a24;
+}
+.rodape__marca strong {
+  font-family: var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 560;
+  font-size: 1.25rem;
+}
+
+/* ── WhatsApp flutuante ── */
+.wa-flut {
+  box-shadow: 0 12px 30px -10px rgba(20, 10, 36, 0.6);
+}
+
+/* ── Agendamento: mesma linguagem ── */
+.ag {
+  background: var(--lavanda);
+  color: var(--tinta-cm);
+}
+.ag__main {
+  padding-top: 40px;
+}
+.ag h1 {
+  font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem);
+  line-height: 1.02;
+  margin-bottom: 6px;
+}
+.ag .passo {
+  border-color: rgba(38, 24, 57, 0.1);
+  border-radius: 20px;
+}
+.ag .passo legend {
+  font: 600 1.2rem/1 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+}
+.ag .passo__n {
+  background: linear-gradient(160deg, var(--ametista), var(--agua));
+  color: #fff;
+  font-family: var(--sans);
+}
+.ag .ph {
+  font-family: var(--sans);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+/* ── Telas maiores ── */
+@media (min-width: 640px) {
+  .nichos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 22px;
+  }
+  .sobre2 {
+    grid-template-columns: auto 1fr;
+    gap: 56px;
+  }
+  .sobre2__selo img {
+    width: 220px;
+    height: 220px;
+  }
+}
+@media (min-width: 960px) {
+  .entrada {
+    min-height: 92vh;
+    min-height: 92svh;
+    display: grid;
+    align-items: center;
+    padding: 120px 0 96px;
+  }
+  .arco {
+    width: min(100%, 400px);
+  }
+  .entrada__in {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 64px;
+  }
+  .cm-sec {
+    padding: 128px 0;
+  }
+  .cm-sec--gruta {
+    padding: 160px 0 136px;
+  }
+  .cm-cab {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+  .cm-cab p {
+    justify-self: end;
+  }
+  .atend {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 72px;
+  }
+  .serv-l {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .serv-l > .cm-btn {
+    grid-column: auto;
+    margin-top: 0;
+  }
+  .leque {
+    height: 420px;
+  }
+  .carta {
+    width: 200px;
+    height: 320px;
+    margin-left: -100px;
+  }
+  .visita {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .fim {
+    padding: 168px 0 140px;
+  }
+}

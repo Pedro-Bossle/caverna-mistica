@@ -90,7 +90,6 @@ export default function Agendar() {
     <div className="ag">
       <CabecalhoAgendar />
       <main className="wrap ag__main">
-        <p className="kicker">Agendamento</p>
         <h1>Marque o seu horário</h1>
         <p className="ag__lead">
           Escolha o atendimento, o dia e o horário. A confirmação é feita pelo WhatsApp da loja, {LOJA.telefone}.
