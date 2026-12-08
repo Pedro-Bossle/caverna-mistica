@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icone } from './Icones';
 import { LOJA, linkWhatsLoja } from '../lib/loja';
@@ -23,9 +23,35 @@ export function useIrPara() {
   };
 }
 
-export function Topo() {
+/** Borda de pedra (estalactites) entre a parte escura e a clara. `topo` vira a borda para cima. */
+const PEDRA =
+  'M0 0H1440V22L1390 30 1360 58 1340 28 1280 20 1230 40 1205 72 1185 36 1120 24 1060 34 1030 52 1010 30 940 18 880 30 850 64 830 26 760 22 700 38 670 56 655 30 590 20 520 32 495 70 478 28 410 22 350 36 320 50 305 26 240 20 180 34 150 62 132 30 70 22 0 30Z';
+
+export function Borda({ topo = false }: { topo?: boolean }) {
+  return (
+    <svg
+      className={`borda${topo ? ' borda--topo' : ''}`}
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={PEDRA} />
+    </svg>
+  );
+}
+
+export function Topo({ escuro = false }: { escuro?: boolean }) {
   const ir = useIrPara();
   const [aberto, setAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
+  useEffect(() => {
+    if (!escuro) return;
+    const ver = () => setRolou(window.scrollY > 24);
+    ver();
+    window.addEventListener('scroll', ver, { passive: true });
+    return () => window.removeEventListener('scroll', ver);
+  }, [escuro]);
   const itens: Array<[string, string]> = [
     ['vitrine', 'Loja'],
     ['atendimentos', 'Atendimentos'],
@@ -33,7 +59,7 @@ export function Topo() {
     ['visite', 'Visite'],
   ];
   return (
-    <header className="topo">
+    <header className={`topo${escuro ? ' topo--escuro' : ''}${rolou ? ' topo--rolou' : ''}`}>
       <div className="wrap topo__in">
         <Link to="/" className="topo__marca" aria-label={`${LOJA.nome}, início`}>
           <img src={LOGO} alt="" width="44" height="44" />
