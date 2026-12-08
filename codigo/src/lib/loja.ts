@@ -25,15 +25,18 @@ export const LOJA = {
 };
 
 /** Itens que a loja divulga publicamente (sem preço: valores a confirmar). */
-export const VITRINE: Array<{ id: string; nome: string; icone: string }> = [
-  { id: 'cristais', nome: 'Cristais', icone: 'cristal' },
-  { id: 'incensos', nome: 'Incensos', icone: 'incenso' },
-  { id: 'incensarios', nome: 'Incensários', icone: 'incensario' },
-  { id: 'amuletos', nome: 'Amuletos', icone: 'amuleto' },
-  { id: 'banhos', nome: 'Banhos', icone: 'banho' },
-  { id: 'sprays', nome: 'Sprays', icone: 'spray' },
-  { id: 'kits', nome: 'Kits', icone: 'kit' },
-  { id: 'pendulos', nome: 'Pêndulos', icone: 'pendulo' },
+/** Fotos de exemplo (Unsplash) até a loja mandar as fotos dela: ficam em public/img/produtos/<id>.webp. */
+const foto = (id: string) => `${process.env.PUBLIC_URL}/img/produtos/${id}.webp`;
+
+export const VITRINE: Array<{ id: string; nome: string; icone: string; foto: string }> = [
+  { id: 'cristais', nome: 'Cristais', icone: 'cristal', foto: foto('cristais') },
+  { id: 'incensos', nome: 'Incensos', icone: 'incenso', foto: foto('incensos') },
+  { id: 'incensarios', nome: 'Incensários', icone: 'incensario', foto: foto('incensarios') },
+  { id: 'amuletos', nome: 'Amuletos', icone: 'amuleto', foto: foto('amuletos') },
+  { id: 'banhos', nome: 'Banhos', icone: 'banho', foto: foto('banhos') },
+  { id: 'sprays', nome: 'Sprays', icone: 'spray', foto: foto('sprays') },
+  { id: 'kits', nome: 'Kits', icone: 'kit', foto: foto('kits') },
+  { id: 'pendulos', nome: 'Pêndulos', icone: 'pendulo', foto: foto('pendulos') },
 ];
 
 export function linkWhatsLoja(texto: string): string {
