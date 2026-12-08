@@ -29,14 +29,27 @@ const VIDEO_CAPA = `${process.env.PUBLIC_URL}/video/fumaca.jpg`;
 /** Fumaça de incenso ao fundo da entrada. Com "reduzir movimento" fica só a imagem parada. */
 function Fumaca() {
   const ref = useRef<HTMLVideoElement>(null);
-  const [calmo] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [calmo] = useState(() => {
+    const economia = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(economia);
+  });
   useEffect(() => {
     const v = ref.current;
     if (!v || calmo) return;
     v.muted = true;
-    v.play().catch(() => {
-      /* sem autoplay: fica a capa */
-    });
+    const tocar = () =>
+      v.play().catch(() => {
+        /* sem autoplay: fica a capa */
+      });
+    // Só roda enquanto a entrada está na tela: poupa bateria e deixa a rolagem leve.
+    const obs = new IntersectionObserver(([e]) => (e.isIntersecting ? tocar() : v.pause()), { threshold: 0.05 });
+    obs.observe(v);
+    const aba = () => (document.hidden ? v.pause() : tocar());
+    document.addEventListener('visibilitychange', aba);
+    return () => {
+      obs.disconnect();
+      document.removeEventListener('visibilitychange', aba);
+    };
   }, [calmo]);
   if (calmo) return <img className="entrada__video" src={VIDEO_CAPA} alt="" aria-hidden="true" />;
   return (
@@ -45,11 +58,10 @@ function Fumaca() {
       className="entrada__video"
       src={VIDEO}
       poster={VIDEO_CAPA}
-      autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
     />
