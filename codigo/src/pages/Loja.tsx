@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icone } from '../components/Icones';
 import { Borda, EMBLEMA, LOGO, Rodape, Topo, WhatsFlutuante, useIrPara } from '../components/Layout';
@@ -22,6 +23,39 @@ function Leque() {
   );
 }
 
+const VIDEO = `${process.env.PUBLIC_URL}/video/fumaca.mp4`;
+const VIDEO_CAPA = `${process.env.PUBLIC_URL}/video/fumaca.jpg`;
+
+/** Fumaça de incenso ao fundo da entrada. Com "reduzir movimento" fica só a imagem parada. */
+function Fumaca() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [calmo] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || calmo) return;
+    v.muted = true;
+    v.play().catch(() => {
+      /* sem autoplay: fica a capa */
+    });
+  }, [calmo]);
+  if (calmo) return <img className="entrada__video" src={VIDEO_CAPA} alt="" aria-hidden="true" />;
+  return (
+    <video
+      ref={ref}
+      className="entrada__video"
+      src={VIDEO}
+      poster={VIDEO_CAPA}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+      tabIndex={-1}
+    />
+  );
+}
+
 export default function Loja() {
   const ir = useIrPara();
   const lista = servicos(true);
@@ -32,6 +66,7 @@ export default function Loja() {
       <main className="cm">
         {/* ── Entrada da caverna ── */}
         <section className="entrada">
+          <Fumaca />
           <div className="entrada__brilho" aria-hidden="true" />
           <div className="wrap entrada__in">
             <div className="entrada__txt">
@@ -81,7 +116,10 @@ export default function Loja() {
               {VITRINE.map((v, i) => (
                 <li key={v.id} className={`nicho nicho--${['ametista', 'agua', 'chama'][i % 3]}`}>
                   <div className="nicho__arco">
-                    <Icone nome={v.icone} />
+                    <img src={v.foto} alt="" width="640" height="800" loading="lazy" decoding="async" />
+                    <span className="nicho__ic">
+                      <Icone nome={v.icone} />
+                    </span>
                   </div>
                   <h3>{v.nome}</h3>
                   <a
@@ -97,7 +135,7 @@ export default function Loja() {
               ))}
             </ul>
             <p className="cm-nota">
-              <Icone nome="envio" /> Envio para todo o Brasil · valores, prazos e frete <Ph />
+              <Icone nome="envio" /> Envio para todo o Brasil · valores, prazos e frete <Ph /> · fotos ilustrativas
             </p>
           </div>
         </section>
