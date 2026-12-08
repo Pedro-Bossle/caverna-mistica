@@ -3,10 +3,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Icone } from './Icones';
 import { LOJA, linkWhatsLoja } from '../lib/loja';
 import { LOGIN_TESTE, restaurarDadosDeExemplo } from '../lib/dados';
+import { rolarPara } from '../lib/rolagem';
 
 const img = (n: string) => `${process.env.PUBLIC_URL}/img/${n}`;
 
-export const LOGO = img('logo-circular.png');
+export const LOGO = img('logo-circular.webp');
 export const EMBLEMA = img('emblema.webp');
 
 /** Rola até uma seção da página inicial (vindo de outra página, navega antes). */
@@ -14,7 +15,7 @@ export function useIrPara() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   return (id: string) => {
-    const rolar = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const rolar = () => rolarPara(document.getElementById(id));
     if (pathname === '/') rolar();
     else {
       navigate('/');

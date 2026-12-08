@@ -4,6 +4,21 @@
  * separadas por uma borda de pedra. O arco da entrada e os nichos da vitrine repetem a forma da boca da caverna.
  * Cores da logo: ametista → água, com a chama laranja do traço em volta do Buda.
  */
+/* Lenis (rolagem suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 :root {
   --gruta: #1c0f30;
   --gruta-2: #2a1644;
@@ -157,10 +172,8 @@
   background: #fff;
 }
 .topo--escuro.topo--rolou {
-  background: rgba(28, 15, 48, 0.88);
+  background: rgba(28, 15, 48, 0.95);
   border-bottom-color: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 @media (max-width: 959px) {
   .topo--escuro .topo__nav.aberto {
@@ -205,6 +218,7 @@
 }
 .entrada__video {
   position: absolute;
+  contain: strict;
   inset: 0;
   z-index: -1;
   width: 100%;
@@ -886,7 +900,7 @@
   background: #fff;
   padding: 22px 18px 22px;
   transition: opacity 0.2s ease, box-shadow 0.2s ease;
-  scroll-margin-top: 90px;
+  scroll-margin-top: 16px;
 }
 .ag .passo:disabled {
   opacity: 0.5;
@@ -1303,4 +1317,9 @@
     padding: 4px 26px 10px;
     scroll-padding-inline: 26px;
   }
+}
+
+.carregando {
+  min-height: 100vh;
+  background: var(--lavanda);
 }

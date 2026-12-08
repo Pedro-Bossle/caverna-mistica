@@ -14,6 +14,7 @@ import {
   salvarAgendamento,
   servicos,
 } from '../lib/dados';
+import { rolarPara } from '../lib/rolagem';
 import { formatarTelefoneMascara, somenteDigitosTelefone } from '../utils/telefone';
 
 const Ph = () => <span className="ph">{A_CONFIRMAR}</span>;
@@ -42,8 +43,7 @@ export default function Agendar() {
   const refDados = useRef<HTMLFieldSetElement>(null);
   /** Leva ao próximo passo (no celular os passos ficam um embaixo do outro). */
   const seguir = (ref: React.RefObject<HTMLElement | null>) => {
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => ref.current?.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }), 60);
+    window.setTimeout(() => rolarPara(ref.current), 60);
   };
 
   const escolherServico = (id: number) => {
