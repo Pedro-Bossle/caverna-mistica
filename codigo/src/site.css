@@ -214,6 +214,7 @@ html.lenis body {
   color: #fff;
   padding: 112px 0 72px;
   overflow: visible;
+  overflow-x: clip;
   z-index: 1;
 }
 .entrada__video {
@@ -615,12 +616,200 @@ html.lenis body {
   font-size: 0.95rem;
 }
 
-/* Leque de cartas */
+/* Roda da entrada: fases da lua e elementos, gira com a rolagem */
+.roda {
+  position: absolute;
+  left: -25%;
+  top: 0;
+  width: 150%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: -25%;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+.roda__anel {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+}
+.roda__anel--fino {
+  stroke: rgba(127, 221, 227, 0.16);
+  stroke-dasharray: 1 6;
+}
+.roda__marca {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+.roda__marca--longa {
+  stroke: rgba(127, 221, 227, 0.55);
+  stroke-width: 1.4;
+}
+.roda__lua circle {
+  fill: none;
+  stroke: rgba(127, 221, 227, 0.6);
+  stroke-width: 1.2;
+}
+.roda__lua path {
+  fill: rgba(127, 221, 227, 0.75);
+}
+.roda__elem path {
+  fill: none;
+  stroke: var(--chama);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roda {
+    animation: surgir 1.2s 0.9s ease both;
+  }
+}
+
+/* ── Qual cristal é o seu? ── */
+.cristal {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.cristal__lead {
+  margin-top: 14px;
+  color: var(--tinta-cm-2);
+  font-size: 1.06rem;
+}
+.signos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+.signo {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 18px 6px 12px;
+  border: 1.5px solid rgba(38, 24, 57, 0.12);
+  border-radius: 999px 999px 16px 16px;
+  background: #fff;
+  color: var(--tinta-cm);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+.signo:hover {
+  border-color: rgba(122, 44, 159, 0.5);
+  transform: translateY(-2px);
+}
+.signo:focus-visible {
+  outline: 3px solid var(--agua);
+  outline-offset: 2px;
+}
+.signo__sim {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Noto Sans Symbols', 'Apple Symbols', 'DejaVu Sans', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--ametista);
+}
+.signo strong {
+  font: 560 1.02rem/1.2 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+}
+.signo small {
+  font-size: 0.74rem;
+  color: var(--tinta-cm-2);
+}
+.signo.sel {
+  background: linear-gradient(165deg, var(--ametista), #2f86a6);
+  border-color: transparent;
+  color: #fff;
+}
+.signo.sel .signo__sim,
+.signo.sel small {
+  color: #e9e0f3;
+}
+.cristal__res {
+  scroll-margin-top: 96px;
+}
+.resultado {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 32px 28px 30px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgba(28, 15, 48, 0.55);
+}
+.resultado__arco {
+  --brilho: #7a2c9f;
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 250px;
+  margin-bottom: 10px;
+  border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px;
+  background:
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--brilho) 55%, transparent), transparent 68%),
+    radial-gradient(120% 80% at 50% 0%, rgba(34, 178, 189, 0.25), transparent 60%),
+    var(--gruta);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.gema {
+  width: 104px;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.25)) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+}
+.resultado__q {
+  font: 400 6rem/1 var(--serif);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: rgba(255, 255, 255, 0.35);
+}
+.resultado__signo {
+  color: var(--tinta-cm-2);
+  font-size: 0.95rem;
+}
+.resultado h3 {
+  font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem);
+  line-height: 1.1;
+}
+.resultado__frase {
+  max-width: 32ch;
+  color: var(--tinta-cm-2);
+  margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resultado--on .gema {
+    animation: brotar 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  .resultado--on h3,
+  .resultado--on .resultado__frase {
+    animation: surgir 0.5s 0.15s ease both;
+  }
+}
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Tire uma carta ── */
+.tirar {
+  display: grid;
+  justify-items: center;
+  gap: 56px;
+}
 .leque {
   position: relative;
-  height: 340px;
+  height: 330px;
   width: min(100%, 380px);
   margin: 0 auto;
+  perspective: 1400px;
 }
 .carta {
   position: absolute;
@@ -638,21 +827,99 @@ html.lenis body {
 .carta--0 {
   transform: rotate(-16deg) translateX(-34px);
 }
-.carta--1 {
-  transform: translateY(-14px);
-  z-index: 1;
-  background: linear-gradient(165deg, #6b2a93, #1fa7b3);
-}
 .carta--2 {
   transform: rotate(16deg) translateX(34px);
 }
+.carta--1 {
+  z-index: 1;
+  transform: translateY(-14px);
+}
+.carta--vira {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.carta--vira:hover {
+  transform: translateY(-22px);
+}
+.carta--vira.virada {
+  transform: translateY(-14px) rotateY(180deg);
+}
+.carta--vira.virada:hover {
+  transform: translateY(-22px) rotateY(180deg);
+}
+.carta--vira:focus-visible {
+  outline: none;
+}
+.carta--vira:focus-visible .carta__face {
+  box-shadow: 0 0 0 3px var(--agua-clara), 0 24px 50px -18px rgba(0, 0, 0, 0.7);
+}
+.carta__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 10px;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.carta__verso {
+  background: linear-gradient(165deg, #6b2a93, #1fa7b3);
+}
+.carta__frente {
+  transform: rotateY(180deg);
+  background: linear-gradient(175deg, #fbf8fd, #ece2f4);
+  color: var(--tinta-cm);
+}
+.carta__frente-in {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  padding: 26px 10px 18px;
+  border-radius: 999px 999px 8px 8px;
+  border: 1.5px solid rgba(122, 44, 159, 0.45);
+  text-align: center;
+}
+.carta__num {
+  font: 500 1.3rem/1 var(--serif);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: var(--ametista);
+}
+.carta__estrela {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 106, 33, 0.18), transparent 70%);
+  color: var(--chama);
+}
+.carta__estrela .icone {
+  width: 40px;
+  height: 40px;
+}
+.carta__nome {
+  font: 560 1.12rem/1.15 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+}
 .carta__moldura {
   position: relative;
+  display: grid;
+  place-items: center;
   height: 100%;
   border-radius: 8px;
   border: 1px solid rgba(255, 220, 190, 0.55);
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 .carta__moldura::before {
@@ -674,6 +941,45 @@ html.lenis body {
   background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.8px, transparent 1px);
   background-size: 14px 14px;
   opacity: 0.4;
+}
+.tirar__txt {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-height: 120px;
+  text-align: center;
+  max-width: 34ch;
+}
+.tirar__frase {
+  font: 480 1.35rem/1.35 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  color: #fff;
+}
+.tirar__frase--conv {
+  font: 500 1rem/1.5 var(--sans);
+  color: var(--nevoa);
+}
+.tirar__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 18px;
+}
+.tirar__outra {
+  border: 0;
+  background: none;
+  color: var(--agua-clara);
+  font: 600 0.95rem/1 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 10px 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta--vira {
+    transition: none;
+  }
 }
 
 /* ── Sobre ── */
@@ -1223,6 +1529,9 @@ html.lenis body {
 
 /* ── Telas maiores ── */
 @media (min-width: 640px) {
+  .signos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .ag .opcoes {
     grid-template-columns: 1fr 1fr;
   }
@@ -1282,12 +1591,16 @@ html.lenis body {
     margin-top: 0;
   }
   .leque {
-    height: 420px;
+    height: 400px;
   }
   .carta {
     width: 200px;
     height: 320px;
     margin-left: -100px;
+  }
+  .cristal {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 72px;
   }
   .visita {
     grid-template-columns: 1.2fr 0.8fr;
