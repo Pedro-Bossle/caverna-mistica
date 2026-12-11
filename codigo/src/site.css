@@ -1636,3 +1636,33 @@ html.lenis body {
   min-height: 100vh;
   background: var(--lavanda);
 }
+
+/* ── Painel da loja: mesma linguagem do site ── */
+.kicker {
+  font: 600 0.9rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ametista);
+}
+.painel__lado {
+  background:
+    radial-gradient(120% 50% at 0% 100%, rgba(122, 44, 159, 0.45), transparent 70%),
+    var(--gruta);
+}
+.painel__marca strong {
+  font: 560 1.05rem/1.1 var(--serif);
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.01em;
+}
+.painel__abas button.sel {
+  background: rgba(255, 255, 255, 0.12);
+}
+.painel__badge {
+  background: var(--chama);
+}
+.entrar__card h1 {
+  font-size: 2rem;
+}
+.painel__cab h1 {
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.6rem);
+}
