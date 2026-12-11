@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.17c50d52.css",
-    "main.js": "./static/js/main.32a236e4.js",
+    "main.css": "./static/css/main.65ae7790.css",
+    "main.js": "./static/js/main.6347103c.js",
     "static/js/945.23797d66.chunk.js": "./static/js/945.23797d66.chunk.js",
     "static/media/Fraunces-full-latin.woff2": "./static/media/Fraunces-full-latin.4e5db5e80eb27f260ed3.woff2",
     "static/media/Fraunces-full-latin-ext.woff2": "./static/media/Fraunces-full-latin-ext.587cc2e45c55dd475854.woff2",
@@ -12,12 +12,12 @@
     "static/media/SpaceMono-400-latin-ext.woff2": "./static/media/SpaceMono-400-latin-ext.b443a026278d222559a4.woff2",
     "static/media/SpaceMono-700-latin-ext.woff2": "./static/media/SpaceMono-700-latin-ext.db1d9c64e5ba15176a5e.woff2",
     "index.html": "./index.html",
-    "main.17c50d52.css.map": "./static/css/main.17c50d52.css.map",
-    "main.32a236e4.js.map": "./static/js/main.32a236e4.js.map",
+    "main.65ae7790.css.map": "./static/css/main.65ae7790.css.map",
+    "main.6347103c.js.map": "./static/js/main.6347103c.js.map",
     "945.23797d66.chunk.js.map": "./static/js/945.23797d66.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.17c50d52.css",
-    "static/js/main.32a236e4.js"
+    "static/css/main.65ae7790.css",
+    "static/js/main.6347103c.js"
   ]
 }

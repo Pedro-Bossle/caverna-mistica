@@ -1,27 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icone } from '../components/Icones';
+import { CristalDoSigno, Roda, TireUmaCarta } from '../components/Misticos';
 import { Borda, EMBLEMA, LOGO, Rodape, Topo, WhatsFlutuante, useIrPara } from '../components/Layout';
 import { A_CONFIRMAR, LOJA, VITRINE, linkWhatsLoja } from '../lib/loja';
 import { duracaoTexto, servicos } from '../lib/dados';
 
 const Ph = ({ children = A_CONFIRMAR }: { children?: string }) => <span className="ph">{children}</span>;
-
-/** Leque de cartas (só desenho): o verso das cartas de tarô. */
-function Leque() {
-  return (
-    <div className="leque" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className={`carta carta--${i}`}>
-          <div className="carta__moldura">
-            <Icone nome={i === 1 ? 'lua' : 'estrela'} className="carta__sim" />
-            <span className="carta__pontos" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 const VIDEO = `${process.env.PUBLIC_URL}/video/fumaca.mp4`;
 const VIDEO_CAPA = `${process.env.PUBLIC_URL}/video/fumaca.jpg`;
@@ -101,6 +86,7 @@ export default function Loja() {
             </div>
 
             <div className="arco" aria-hidden="true">
+              <Roda />
               <svg className="arco__aneis" viewBox="0 0 400 520" fill="none">
                 <path className="arco__anel arco__anel--1" d="M24 520V200a176 176 0 0 1 352 0v320" />
                 <path className="arco__anel arco__anel--2" d="M6 520V194a194 194 0 0 1 388 0v326" />
@@ -152,6 +138,11 @@ export default function Loja() {
           </div>
         </section>
 
+        {/* ── Qual cristal é o seu? ── */}
+        <section className="cm-sec cm-sec--pedra cm-sec--cristal" id="cristal">
+          <CristalDoSigno />
+        </section>
+
         {/* ── Atendimentos ── */}
         <section className="cm-sec cm-sec--gruta" id="atendimentos">
           <Borda topo />
@@ -200,7 +191,7 @@ export default function Loja() {
                 Outros tipos de consulta, duração e valores <Ph />
               </p>
             </div>
-            <Leque />
+            <TireUmaCarta />
           </div>
           <Borda />
         </section>
