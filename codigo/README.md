@@ -1,7 +1,7 @@
 # Caverna Mística · esboço do site e do sistema
 
 Esboço (demo) do site e do sistema de agendamento da Caverna Mística, loja de artigos místicos e esotéricos em Caxias do Sul/RS.
-Feito a partir do sistema de terreiros (SAAS-Terreiros, branch `claude/sharp-clarke-ya5vg6`), reaproveitando só o que serve à loja:
+Feito a partir do sistema de terreiros (SAAS-Terreiros, branch `sharp-clarke-ya5vg6`), reaproveitando só o que serve à loja:
 o banco local do modo de teste, a lógica de horários livres do agendamento, o cadastro de clientes e os links de WhatsApp.
 Ficaram de fora associação, multi-casa e todos os módulos religiosos.
 

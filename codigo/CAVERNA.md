@@ -1,6 +1,6 @@
 # Caverna Mística · dados usados no esboço
 
-Base: cópia da branch `claude/sharp-clarke-ya5vg6` de Pedro-Bossle/SAAS-Terreiros, enxugada para a loja (ver README).
+Base: cópia da branch `sharp-clarke-ya5vg6` de Pedro-Bossle/SAAS-Terreiros, enxugada para a loja (ver README).
 
 - Logo e emblema: `caverna-assets/` (logos do Linktree) → `public/img/`
 - Endereço: Av. Júlio de Castilhos, 2729, térreo, São Pelegrino, Caxias do Sul/RS, CEP 95010-005
